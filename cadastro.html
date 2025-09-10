@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro - AquaMonitor</title>
+  <link rel="stylesheet" href="Monitoramento de Caixas D'Água_files/style.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <button class="close-btn" id="close-btn">×</button>
+    <h2>AquaMonitor</h2>
+    <ul>
+  <li><a href="index.html">Início</a></li>
+  <li><a href="sobre.html">Sobre</a></li>
+  <li><a href="funcionalidades.html">Funcionalidades</a></li>
+  <li><a href="contato.html">Contato</a></li>
+  <li><a href="cadastro.html" class="active">Cadastro</a></li>
+    </ul>
+  </div>
+
+  <!-- Botão menu -->
+  <button class="menu-toggle" id="menu-toggle">☰</button>
+
+  <!-- Conteúdo principal -->
+  <div class="main-content">
+    <section class="cadastro">
+      <h2>Cadastro</h2>
+      <form id="form-cadastro" autocomplete="off">
+        <div class="form-group">
+          <label for="nome">Nome completo:</label>
+          <input type="text" id="nome" name="nome" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">E-mail:</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="senha">Senha:</label>
+          <input type="password" id="senha" name="senha" required>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmar">Confirmar senha:</label>
+          <input type="password" id="confirmar" name="confirmar" required>
+        </div>
+
+        <div id="mensagem" style="color: red; margin-bottom: 10px;"></div>
+        <button type="submit">Cadastrar</button>
+      </form>
+    </section>
+  </div>
+
+  <!-- Rodapé -->
+  <footer>
+    <p>© 2025 AquaMonitor - Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- Script do menu e validação do cadastro -->
+  <script>
+    const toggleBtn = document.getElementById('menu-toggle');
+    const closeBtn = document.getElementById('close-btn');
+    const sidebar = document.getElementById('sidebar');
+
+    toggleBtn.addEventListener('click', () => {
+      sidebar.classList.add('active');
+    });
+
+    closeBtn.addEventListener('click', () => {
+      sidebar.classList.remove('active');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!sidebar.contains(e.target) && !toggleBtn.contains(e.target)) {
+        sidebar.classList.remove('active');
+      }
+    });
+
+    // Validação do formulário de cadastro
+    document.getElementById('form-cadastro').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const senha = document.getElementById('senha').value;
+      const confirmar = document.getElementById('confirmar').value;
+      const mensagem = document.getElementById('mensagem');
+      if (senha !== confirmar) {
+        mensagem.textContent = 'As senhas não coincidem!';
+        return;
+      }
+      // Simula cadastro e redireciona para dashboard
+      window.location.href = 'dashboard.html';
+    });
+  </script>
+</body>
+</html>

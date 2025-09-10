@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<!-- saved from url=(0052)https://steeleletric.github.io/faculdade2/index.html -->
+<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monitoramento de Caixas D'Água</title>
+  <link rel="stylesheet" href="Monitoramento de Caixas D'Água_files/style.css">
+</head>
+<body>
+ 
+  <!-- Sidebar (menu lateral) -->
+  <div class="sidebar" id="sidebar">
+    <button class="close-btn" id="close-btn">×</button>
+    <h2>AquaMonitor</h2>
+    <ul>
+  <li><a href="index.html">Início</a></li>
+  <li><a href="sobre.html">Sobre</a></li>
+  <li><a href="funcionalidades.html">Funcionalidades</a></li>
+  <li><a href="contato.html">Contato</a></li>
+  <li><a href="cadastro.html">Cadastro</a></li>
+    </ul>
+  </div>
+
+    <!-- Botão de Menu -->
+  <button class="menu-toggle" id="menu-toggle">☰</button>
+
+  <!-- Conteúdo Principal -->
+  <div class="main-content">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-text">
+        <h2>Monitore sua caixa d’água em tempo real</h2>
+        <p>Saiba o nível de água, consumo e evite desperdícios com nosso sistema inteligente.</p>
+        <a href="https://steeleletric.github.io/faculdade2/index.html#sobre" class="btn">Saiba mais</a>
+      </div>
+    </section>
+
+    <!-- Sobre -->
+    <section id="sobre" class="sobre">
+      <div class="container">
+        <h2>Sobre o sistema</h2>
+        <p>
+          Assim, você acompanha tudo direto do navegador e garante mais economia e praticidade.
+        </p>
+      </div>
+    </section>
+
+    <!-- Funcionalidades -->
+    <section class="funcionalidades">
+      <div class="container">
+        <h2>Funcionalidades</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Nível em tempo real</h3>
+            <p>Acompanhe a quantidade de água disponível.</p>
+          </div>
+          <div class="card">
+            <h3>Histórico de consumo</h3>
+            <p>Veja quanto você gasta ao longo dos dias.</p>
+          </div>
+          <div class="card">
+            <h3>Controle automático</h3>
+            <p>Enchimento e parada da bomba de forma inteligente.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer>
+      <p>© 2025 AquaMonitor - Todos os direitos reservados.</p>
+    </footer>
+  </div>
+
+  <!-- Script para abrir/fechar a sidebar -->
+  <script>
+    const toggleBtn = document.getElementById('menu-toggle');
+    const closeBtn = document.getElementById('close-btn');
+    const sidebar = document.getElementById('sidebar');
+
+    toggleBtn.addEventListener('click', () => {
+      sidebar.classList.add('active');
+    });
+
+    closeBtn.addEventListener('click', () => {
+      sidebar.classList.remove('active');
+    });
+
+    // Fechar clicando fora da sidebar (opcional)
+    document.addEventListener('click', (e) => {
+      if (!sidebar.contains(e.target) && !toggleBtn.contains(e.target)) {
+        sidebar.classList.remove('active');
+      }
+    });
+  </script>
+
+
+</body></html>

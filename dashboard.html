@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - AquaMonitor</title>
+  <link rel="stylesheet" href="Monitoramento de Caixas D'Água_files/style.css">
+</head>
+<body>
+  <div class="sidebar" id="sidebar">
+    <button class="close-btn" id="close-btn">×</button>
+    <h2>AquaMonitor</h2>
+    <ul>
+  <li><a href="index.html">Início</a></li>
+      <li><a href="sobre.html">Sobre</a></li>
+      <li><a href="funcionalidades.html">Funcionalidades</a></li>
+      <li><a href="contato.html">Contato</a></li>
+      <li><a href="cadastro.html">Cadastro</a></li>
+      <li><a href="login.html">Login</a></li>
+      <li><a href="dashboard.html" class="active">Dashboard</a></li>
+    </ul>
+  </div>
+  <button class="menu-toggle" id="menu-toggle">☰</button>
+  <div class="main-content">
+    <section class="dashboard">
+      <div class="container">
+        <h2>Bem-vindo ao seu painel de monitoramento!</h2>
+        <p>Aqui você poderá acompanhar o nível da sua caixa d'água, histórico de consumo e muito mais.</p>
+        <div style="margin-top: 32px; text-align: center;">
+          <img src="https://img.freepik.com/vetores-gratis/ilustracao-do-conceito-de-dashboard_114360-7962.jpg?w=500" alt="Dashboard AquaMonitor" style="max-width: 320px; width: 100%; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+          <p style="margin-top: 12px; color: #555; font-size: 0.98rem;">Em breve, gráficos e dados do seu monitoramento aparecerão aqui!</p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <footer>
+    <p>© 2025 AquaMonitor - Todos os direitos reservados.</p>
+  </footer>
+  <script>
+    // Proteção de acesso: só permite se estiver "logado"
+    if (!localStorage.getItem('usuario_logado')) {
+      window.location.href = 'login.html';
+    }
+    const toggleBtn = document.getElementById('menu-toggle');
+    const closeBtn = document.getElementById('close-btn');
+    const sidebar = document.getElementById('sidebar');
+    toggleBtn.addEventListener('click', () => { sidebar.classList.add('active'); });
+    closeBtn.addEventListener('click', () => { sidebar.classList.remove('active'); });
+    document.addEventListener('click', (e) => {
+      if (!sidebar.contains(e.target) && !toggleBtn.contains(e.target)) {
+        sidebar.classList.remove('active');
+      }
+    });
+  </script>
+</body>
+</html>

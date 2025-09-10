@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre - AquaMonitor</title>
+  <link rel="stylesheet" href="Monitoramento de Caixas D'Água_files/style.css">
+</head>
+<body>
+  <div class="sidebar" id="sidebar">
+    <button class="close-btn" id="close-btn">×</button>
+    <h2>AquaMonitor</h2>
+    <ul>
+  <li><a href="index.html">Início</a></li>
+      <li><a href="sobre.html" class="active">Sobre</a></li>
+      <li><a href="funcionalidades.html">Funcionalidades</a></li>
+      <li><a href="contato.html">Contato</a></li>
+      <li><a href="cadastro.html">Cadastro</a></li>
+    </ul>
+  </div>
+  <button class="menu-toggle" id="menu-toggle">☰</button>
+  <div class="main-content">
+    <section id="sobre" class="sobre">
+      <div class="container">
+        <h2>Sobre a AquaMonitor</h2>
+        <p>
+          A <strong>AquaMonitor</strong> nasceu com o propósito de transformar a forma como as pessoas e empresas cuidam dos seus recursos hídricos. Somos uma empresa brasileira de tecnologia, apaixonada por inovação e sustentabilidade.
+        </p>
+        <div class="grid" style="margin-top: 32px;">
+          <div class="card">
+            <h3>Missão</h3>
+            <p>Oferecer soluções inteligentes para monitoramento de água, promovendo economia, praticidade e consciência ambiental.</p>
+          </div>
+          <div class="card">
+            <h3>Visão</h3>
+            <p>Ser referência nacional em tecnologia para gestão sustentável da água, impactando positivamente a sociedade e o meio ambiente.</p>
+          </div>
+          <div class="card">
+            <h3>Valores</h3>
+            <p>Inovação, Transparência, Compromisso ambiental, Excelência no atendimento, Ética e respeito.</p>
+          </div>
+        </div>
+        <div style="margin-top: 32px; text-align: center;">
+          
+          <p style="margin-top: 12px; color: #555; font-size: 0.98rem;">Tecnologia a favor do planeta e do seu bolso.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <footer>
+    <p>© 2025 AquaMonitor - Todos os direitos reservados.</p>
+  </footer>
+  <script>
+    const toggleBtn = document.getElementById('menu-toggle');
+    const closeBtn = document.getElementById('close-btn');
+    const sidebar = document.getElementById('sidebar');
+    toggleBtn.addEventListener('click', () => { sidebar.classList.add('active'); });
+    closeBtn.addEventListener('click', () => { sidebar.classList.remove('active'); });
+    document.addEventListener('click', (e) => {
+      if (!sidebar.contains(e.target) && !toggleBtn.contains(e.target)) {
+        sidebar.classList.remove('active');
+      }
+    });
+  </script>
+</body>
+</html>

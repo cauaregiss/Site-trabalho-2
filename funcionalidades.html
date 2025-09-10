@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Funcionalidades - AquaMonitor</title>
+  <link rel="stylesheet" href="Monitoramento de Caixas D'Água_files/style.css">
+</head>
+<body>
+  <div class="sidebar" id="sidebar">
+    <button class="close-btn" id="close-btn">×</button>
+    <h2>AquaMonitor</h2>
+    <ul>
+  <li><a href="index.html">Início</a></li>
+      <li><a href="sobre.html">Sobre</a></li>
+      <li><a href="funcionalidades.html" class="active">Funcionalidades</a></li>
+      <li><a href="contato.html">Contato</a></li>
+      <li><a href="cadastro.html">Cadastro</a></li>
+    </ul>
+  </div>
+  <button class="menu-toggle" id="menu-toggle">☰</button>
+  <div class="main-content">
+    <section class="funcionalidades">
+      <div class="container">
+        <h2>Funcionalidades</h2>
+        <div class="grid">
+          <div class="card" style="background: #e0f7fa; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.07);">
+            <h3 style="color: #0077b6;">Monitoramento em tempo real</h3>
+            <p>Acompanhe o nível de água da sua caixa em tempo real, direto do seu navegador, com gráficos simples e intuitivos.</p>
+          </div>
+          <div class="card" style="background: #e0f7fa; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.07);">
+            <h3 style="color: #0077b6;">Histórico de consumo</h3>
+            <p>Veja o quanto você consumiu de água nos últimos dias, semanas e meses.</p>
+          </div>
+        </div>
+        <div style="margin-top: 32px; text-align: center;">
+          <img src="https://img.freepik.com/vetores-gratis/ilustracao-do-conceito-de-agua-potavel_114360-1896.jpg?w=500" alt="Funcionalidades AquaMonitor" style="max-width: 320px; width: 100%; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+          <p style="margin-top: 12px; color: #555; font-size: 0.98rem;">Soluções simples para o seu dia a dia.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <footer>
+    <p>© 2025 AquaMonitor - Todos os direitos reservados.</p>
+  </footer>
+  <script>
+    const toggleBtn = document.getElementById('menu-toggle');
+    const closeBtn = document.getElementById('close-btn');
+    const sidebar = document.getElementById('sidebar');
+    toggleBtn.addEventListener('click', () => { sidebar.classList.add('active'); });
+    closeBtn.addEventListener('click', () => { sidebar.classList.remove('active'); });
+    document.addEventListener('click', (e) => {
+      if (!sidebar.contains(e.target) && !toggleBtn.contains(e.target)) {
+        sidebar.classList.remove('active');
+      }
+    });
+  </script>
+</body>
+</html>

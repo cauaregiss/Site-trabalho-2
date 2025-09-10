@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - AquaMonitor</title>
+  <link rel="stylesheet" href="Monitoramento de Caixas D'Água_files/style.css">
+</head>
+<body>
+  <div class="sidebar" id="sidebar">
+    <button class="close-btn" id="close-btn">×</button>
+    <h2>AquaMonitor</h2>
+    <ul>
+  <li><a href="index.html">Início</a></li>
+      <li><a href="sobre.html">Sobre</a></li>
+      <li><a href="funcionalidades.html">Funcionalidades</a></li>
+      <li><a href="contato.html">Contato</a></li>
+      <li><a href="cadastro.html">Cadastro</a></li>
+      <li><a href="login.html" class="active">Login</a></li>
+    </ul>
+  </div>
+  <button class="menu-toggle" id="menu-toggle">☰</button>
+  <div class="main-content">
+    <section class="login">
+      <div class="container">
+        <h2>Login</h2>
+        <form id="form-login" autocomplete="off">
+          <div class="form-group">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          <div class="form-group">
+            <label for="senha">Senha</label>
+            <input type="password" id="senha" name="senha" required>
+          </div>
+          <div id="mensagem" style="color: red; margin-bottom: 10px;"></div>
+          <button type="submit">Entrar</button>
+        </form>
+      </div>
+    </section>
+  </div>
+  <footer>
+    <p>© 2025 AquaMonitor - Todos os direitos reservados.</p>
+  </footer>
+  <script>
+    const toggleBtn = document.getElementById('menu-toggle');
+    const closeBtn = document.getElementById('close-btn');
+    const sidebar = document.getElementById('sidebar');
+    toggleBtn.addEventListener('click', () => { sidebar.classList.add('active'); });
+    closeBtn.addEventListener('click', () => { sidebar.classList.remove('active'); });
+    document.addEventListener('click', (e) => {
+      if (!sidebar.contains(e.target) && !toggleBtn.contains(e.target)) {
+        sidebar.classList.remove('active');
+      }
+    });
+    // Simulação de login
+    document.getElementById('form-login').addEventListener('submit', function(e) {
+      e.preventDefault();
+      // Simula login e salva no localStorage
+      localStorage.setItem('usuario_logado', 'sim');
+      window.location.href = 'dashboard.html';
+    });
+  </script>
+</body>
+</html>
